@@ -31,9 +31,9 @@ for (const entry of ['index.html', 'favicon.ico', 'robots.txt', 'sitemap.xml', '
 // This single-page site's small stylesheet stays inline to avoid render-blocking
 // round trips. Preserve the cascade and minify with a CSS parser.
 let html = await readFile(path.join(output, 'index.html'), 'utf8');
-const styles = await Promise.all(['fonts.css', 'index.css', 'refinement.css'].map(file => readFile(path.join(root, 'css', file), 'utf8')));
+const styles = await Promise.all(['fonts.css', 'site.css'].map(file => readFile(path.join(root, 'css', file), 'utf8')));
 const css = await transform(styles.join('\n'), { loader: 'css', minify: true, target: 'safari15' });
-html = html.replace(/    <link rel="stylesheet" href="css\/fonts\.css" \/>\s*<link rel="stylesheet" href="css\/index\.css[^\"]*" \/>\s*<link rel="stylesheet" href="css\/refinement\.css[^\"]*" \/>/, `<style>${css.code}</style>`);
+html = html.replace(/    <link rel="stylesheet" href="css\/fonts\.css" \/>\s*<link rel="stylesheet" href="css\/site\.css[^\"]*" \/>/, `<style>${css.code}</style>`);
 const headers = [];
 // Content-addressed assets can be cached safely across releases.
 async function fingerprint(dir) {
