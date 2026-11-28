@@ -456,8 +456,18 @@ body.mobile-menu-open .mobile-contact-dock { visibility: hidden; opacity: 0; poi
   .brand-mark { width: 29px; height: 34px; }
   .brand-text strong { font-size: 15.5px; }
   .hero { padding-bottom: 56px; }
-  .hero-layout { gap: 40px; padding-block: 32px 44px; }
-  .hero-lead { margin: 20px 0 26px; font-size: 17.5px; }
+  /* The first screen is the message and the three actions; photos follow on scroll. */
+  .hero-layout { gap: 8px; padding-block: 0 44px; }
+  .hero-copy {
+    display: flex;
+    min-height: calc(100svh - 66px - env(safe-area-inset-top, 0px));
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-block: 24px 40px;
+    text-align: center;
+  }
+  .hero-lead { margin: 20px auto 30px; font-size: 17.5px; }
   .hero-actions, .appointment-actions { width: 100%; flex-direction: column; align-items: stretch; }
   .hero-actions > .button-secondary { align-self: center; min-height: 44px; }
   .hero-media { padding: 0 0 12% 0; }
