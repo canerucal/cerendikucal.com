@@ -1,7 +1,7 @@
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (!('IntersectionObserver' in window)) return;
-  const targets = document.querySelectorAll('.section-heading, .about-heading, .about-copy, .reviews-heading, .contact-copy, .faq-heading, .treatment-card, .review-card, .cinematic-scene');
+  const targets = document.querySelectorAll('.section-heading, .about-heading, .about-copy, .contact-copy, .faq-heading, .treatment-card, .cinematic-scene');
   let observer;
   function configure() {
     observer?.disconnect();
